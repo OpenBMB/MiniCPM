@@ -44,7 +44,7 @@ Key features include:
 
 ##### Demo and Quick Start
 
-See [here](./demo/minicpm4/SurveyGeneration/README.md)
+See [here](../demo/minicpm4/SurveyGeneration/README.md)
 
 ##### Performance Evaluation
 
@@ -72,7 +72,7 @@ See [here](./demo/minicpm4/SurveyGeneration/README.md)
 
 ##### Demo
 
-Demo is available in this [link](./demo/minicpm4/MCP/README_en.md).
+Demo is available in this [link](../demo/minicpm4/MCP/README_en.md).
 
 ##### Performance Evaluation
 
