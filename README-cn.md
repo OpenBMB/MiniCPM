@@ -13,8 +13,8 @@
 <a href="https://arxiv.org/pdf/2506.07900" target="_blank">MiniCPM 技术报告</a> |
 <a href="https://openbmb.cn/docs/" target="_blank">MiniCPM 知识库</a> |
 <a href="https://github.com/OpenBMB/MiniCPM-V/" target="_blank">MiniCPM-V 仓库</a> |
-<a href="https://ultradata.openbmb.cn/" target="_blank">UltraData</a> |
-<a href="https://huggingface.co/spaces/openbmb/MiniCPM5-2B-Demo" target="_blank">在线 Demo</a>
+<a href="https://openbmb.cn/ultradata/" target="_blank">UltraData</a> |
+<a href="https://huggingface.co/spaces/openbmb/MiniCPM5-15B-A2.5B-Demo" target="_blank">在线 Demo</a>
 </p>
 
 <p align="center">
@@ -24,16 +24,26 @@
 
 ## ✨ 亮点
 
-我们正式发布 **MiniCPM5-2B**，这是继 [MiniCPM5-1B](https://huggingface.co/openbmb/MiniCPM5-1B) 之后 **MiniCPM5** 系列的第二个模型。它是一款面向端侧、本地部署和资源受限场景的 2B 稠密 Transformer，能够达到同尺寸开源模型 SOTA 水平。
+MiniCPM5-15B-A2.5B 是 MiniCPM5 系列的一款稀疏混合专家（MoE）模型，面向端侧智能体设计。
 
-🏆 **同尺寸开源模型 SOTA**：与同尺寸优秀开源模型相比，MiniCPM5-2B 在该对比范围内达到 SOTA 水平，整体表现可与 4B 级模型竞争，并在代码、数学、长文本、工具调用和 Agent 任务上展现出明显优势。
+- 📱 **高效的端侧智能体基座**：面向端侧智能体设计，MiniCPM5-15B-A2.5B 在手机与 PC 上本地提供高效推理与无损的性能。模型兼容 Codex、Claude Code、DeepSeek Harness、WorkBuddy 等 Agent Harness，具备通用的工作智能体与代码智能体能力，在提供可靠智能体服务的同时，确保用户隐私数据全程留在端侧。
+- ⚡ **端侧推理速度**：在 iPhone 18 Pro Max 上，无内存限制情况下，MiniCPM5-15B-A2.5B 的解码速度可达 52 tokens/s。在 LES 1.0 的基础上，MiniCPM5-15B-A2.5B 进一步引入原生预取路由训练，将专家预取预测准确率平均提升约 11%，在内存占用约 3 GB 的条件下，其在 iPhone 18 Pro Max 上的解码速度可达 30 tokens/s。
+- 🏆 **20B 以下最强模型**：MiniCPM5-15B-A2.5B 展现出极高的能力密度，在仅使用不到一半参数量的情况下，综合能力超越 Qwen3.6-35B-A3B。在权威评测 AA-Index 榜单上取得 11 分，位列 20B 以下模型第一。
+- 🧠 **达到 IMO/CMO 金牌水准的推理能力**：MiniCPM5-15B-A2.5B 正式参加 2026 年中国数学奥林匹克竞赛（CMO 2026）决赛，在 126 分满分的比赛中拿到 123 分并获得官方金牌认证。该模型在 2026 年国际数学奥林匹克（IMO 2026）的自测中取得 32 分，超过 29 分的金牌分数线。MiniCPM5-15B-A2.5B 是首个达到 IMO 金牌水平的端侧模型。
 
-![MiniCPM5-2B 各领域能力对比](./assets/minicpm5/minicpm5_2b_public_leaderboard_radar_cn.png)
+![MiniCPM5-15B-A2.5B 能力雷达图](./assets/minicpm5/minicpm5-15b-a2.5b/public_leaderboard_radar_cn.png)
 
-📂 **开放高质量数据**：与模型一同开源其背后的高质量训练数据，均属于 [UltraData](https://ultradata.openbmb.cn/) 数据体系：[UltraX](https://huggingface.co/datasets/openbmb/UltraX-Preview)，高质量网页预训练数据集；[UltraData-Code](https://huggingface.co/datasets/openbmb/UltraData-Code)，L0–L3 分级代码治理，推动代码能力显著跃升；[UltraData-SFT-Agent-2609](https://huggingface.co/datasets/openbmb/UltraData-SFT-Agent-2609)，50 万 Agent 训练样本，赋能端侧 Agent 综合能力提升；[UltraData-RL-2609](https://huggingface.co/datasets/openbmb/UltraData-RL-2609)，超 8 万条高质量 RL 训练样本，覆盖数学、代码、通用知识与长文本推理。
+## 🎬 效果展示
+
+MiniCPM5-15B-A2.5B 在本地独立完成多个 Agent 任务：自主规划、调用工具、逐步推进直到任务完成。
+
+<p align="center">
+<a href="https://youtu.be/wLtfCsiK6BQ"><img src="https://img.youtube.com/vi/wLtfCsiK6BQ/maxresdefault.jpg" alt="MiniCPM5-15B-A2.5B 效果展示" width="720"></a>
+</p>
 
 ## 🔥 更新日志
-- 📌 [2026.09.07] **[MiniCPM5-2B](https://huggingface.co/openbmb/MiniCPM5-2B)** 发布：面向端侧与资源受限场景的 2B 稠密模型，并配套部署 / 微调 [Agent Skills](./skills/)。
+- 📌 [2026.12.03] **[MiniCPM5-15B-A2.5B](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B)** 发布：MiniCPM5 系列首个面向端侧场景的稀疏混合专家（MoE）模型，并配套部署 / 微调 [Agent Skills](./skills/)。
+- [2026.09.07] **[MiniCPM5-2B](https://huggingface.co/openbmb/MiniCPM5-2B)** 发布：面向端侧与资源受限场景的 2B 稠密模型，并配套部署 / 微调 [Agent Skills](./skills/)。
 - [2026.05.19] **[MiniCPM5-1B](https://huggingface.co/openbmb/MiniCPM5-1B)** 发布：面向端侧与资源受限场景的 1B 稠密模型，并配套部署 / 微调 [Agent Skills](./skills/)。
 - [2026.02.11] **[MiniCPM-SALA](https://huggingface.co/openbmb/MiniCPM-SALA)** 发布：稀疏与线性混合注意力模型，支持百万词元上下文和高效推理。
 - [2025.09.05] **[MiniCPM4.1](https://huggingface.co/collections/openbmb/minicpm-4-6841ab29d180257e940baa9b)** 发布：基于原生稀疏注意力架构（InfLLM-V2），支持混合思考。
@@ -53,16 +63,21 @@
 ## 🧭 目录
 
 - [✨ 亮点](#-亮点)
+- [🎬 效果展示](#-效果展示)
 - [🔥 更新日志](#-更新日志)
 - [📦 模型下载](#-模型下载)
-- [🚀 MiniCPM5-2B](#-minicpm5-2b)
+- [🚀 MiniCPM5-15B-A2.5B](#-minicpm5-15b-a25b)
   - [简介](#简介)
   - [评测结果](#评测结果)
   - [训练流程](#训练流程)
     - [RL + OPD 带来了什么？](#rl--opd-带来了什么)
   - [快速上手](#快速上手)
-  - [部署与微调 Cookbook 与 Agent Skills](#部署与微调-cookbook-与-agent-skills)
+  - [工具调用与 Agent 接入](#工具调用与-agent-接入)
+  - [API 平台](#api-平台)
+  - [iOS 平台部署](#ios-平台部署)
+  - [GitHub Cookbooks 与 Agent Skills](#github-cookbooks-与-agent-skills)
   - [其他支持的框架](#其他支持的框架)
+- [🚀 MiniCPM5-2B](#-minicpm5-2b)
 - [🚀 MiniCPM5-1B](#-minicpm5-1b)
 - [🧪 MiniCPM-SALA](#-minicpm-sala)
 - [⚡ MiniCPM4 和 MiniCPM4.1 系列](#-minicpm4-和-minicpm41-系列)
@@ -71,30 +86,47 @@
 
 ## 📦 模型下载
 
-**当前发布版本：MiniCPM5-2B / MiniCPM5-1B**（BF16 / GGUF / MLX）：
+**当前发布版本：MiniCPM5-15B-A2.5B**
+
+| 模型 | 说明 | 下载 |
+| --- | --- | --- |
+| **MiniCPM5-15B-A2.5B** | BF16 正式版（经 RL + OPD 后训练） | [Hugging Face](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B) · [ModelScope](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-15B-A2.5B) |
+| **MiniCPM5-15B-A2.5B-SFT** | BF16 SFT 单独 checkpoint（RL / OPD 之前） | [Hugging Face](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-SFT) · [ModelScope](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-15B-A2.5B-SFT) |
+| **MiniCPM5-15B-A2.5B-Midtrain** | BF16 mid-training checkpoint（SFT 之前） | [Hugging Face](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Midtrain) · [ModelScope](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-15B-A2.5B-Midtrain) |
+| **MiniCPM5-15B-A2.5B-Base** | BF16 base checkpoint（仅预训练） | [Hugging Face](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Base) · [ModelScope](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-15B-A2.5B-Base) |
+| **MiniCPM5-15B-A2.5B-GGUF** | GGUF，适用于 llama.cpp / Ollama / LM Studio | [Hugging Face](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF) · [ModelScope](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-15B-A2.5B-GGUF) |
+| **MiniCPM5-15B-A2.5B-Q3_gud-LCO-GGUF** | Q3_gud 量化的 GGUF 版本，适用于 [llama.cpp-omni](https://github.com/tc-mb/llama.cpp-omni) | [Hugging Face](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q3_gud-LCO-GGUF) · [ModelScope](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-15B-A2.5B-Q3_gud-LCO-GGUF) |
+| **MiniCPM5-15B-A2.5B-Q4_K_M-LCO-GGUF** | Q4_K_M 量化的 GGUF 版本，适用于 [llama.cpp-omni](https://github.com/tc-mb/llama.cpp-omni) | [Hugging Face](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q4_K_M-LCO-GGUF) · [ModelScope](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-15B-A2.5B-Q4_K_M-LCO-GGUF) |
+| **MiniCPM5-15B-A2.5B-MLX** | MLX / 4bit，适用于 Apple Silicon | [Hugging Face](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-MLX) · [ModelScope](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-15B-A2.5B-MLX) |
+| **MiniCPM5-15B-A2.5B-GPTQ** | GPTQ / 4bit 量化模型 | [Hugging Face](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GPTQ) · [ModelScope](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-15B-A2.5B-GPTQ) |
+| **MiniCPM5-15B-A2.5B-DSpark** | DSpark 草稿模型，用于推理加速 | [Hugging Face](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-DSpark) · [ModelScope](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-15B-A2.5B-DSpark) |
+| **MiniCPM5-15B-A2.5B-DSpark-GGUF** | GGUF 版本的 DSpark 草稿模型 | [Hugging Face](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-DSpark-GGUF) · [ModelScope](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-15B-A2.5B-DSpark-GGUF) |
+| **MiniCPM5-15B-A2.5B-LiteRT** | MiniCPM5-15B-A2.5B 的 LiteRT-LM 版本 | [Hugging Face](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-LiteRT) · [ModelScope](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-15B-A2.5B-LiteRT) |
+
+**MiniCPM5 系列其他模型：**
 
 **MiniCPM5-2B**
 
-| HuggingFace | ModelScope |
-|---|---|
-| [MiniCPM5-2B](https://huggingface.co/openbmb/MiniCPM5-2B) | [MiniCPM5-2B](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-2B) |
-| [MiniCPM5-2B-SFT](https://huggingface.co/openbmb/MiniCPM5-2B-SFT) | [MiniCPM5-2B-SFT](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-2B-SFT) |
-| [MiniCPM5-2B-Midtrain](https://huggingface.co/openbmb/MiniCPM5-2B-Midtrain) | [MiniCPM5-2B-Midtrain](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-2B-Midtrain) |
-| [MiniCPM5-2B-Base](https://huggingface.co/openbmb/MiniCPM5-2B-Base) | [MiniCPM5-2B-Base](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-2B-Base) |
-| [MiniCPM5-2B-GGUF](https://huggingface.co/openbmb/MiniCPM5-2B-GGUF) | [MiniCPM5-2B-GGUF](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-2B-GGUF) |
-| [MiniCPM5-2B-MLX](https://huggingface.co/openbmb/MiniCPM5-2B-MLX) | [MiniCPM5-2B-MLX](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-2B-MLX) |
-| [MiniCPM5-2B-GPTQ](https://huggingface.co/openbmb/MiniCPM5-2B-GPTQ) | [MiniCPM5-2B-GPTQ](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-2B-GPTQ) |
-| [MiniCPM5-2B-DSpark](https://huggingface.co/openbmb/MiniCPM5-2B-DSpark) | [MiniCPM5-2B-DSpark](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-2B-DSpark) |
+| 模型 | 说明 | 下载 |
+| --- | --- | --- |
+| **MiniCPM5-2B** | BF16 正式版（经 RL + OPD 后训练） | [Hugging Face](https://huggingface.co/openbmb/MiniCPM5-2B) · [ModelScope](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-2B) |
+| **MiniCPM5-2B-SFT** | BF16 SFT 单独 checkpoint（RL / OPD 之前） | [Hugging Face](https://huggingface.co/openbmb/MiniCPM5-2B-SFT) · [ModelScope](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-2B-SFT) |
+| **MiniCPM5-2B-Midtrain** | BF16 mid-training checkpoint（SFT 之前） | [Hugging Face](https://huggingface.co/openbmb/MiniCPM5-2B-Midtrain) · [ModelScope](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-2B-Midtrain) |
+| **MiniCPM5-2B-Base** | BF16 base checkpoint（仅预训练） | [Hugging Face](https://huggingface.co/openbmb/MiniCPM5-2B-Base) · [ModelScope](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-2B-Base) |
+| **MiniCPM5-2B-GGUF** | GGUF，适用于 llama.cpp / Ollama / LM Studio | [Hugging Face](https://huggingface.co/openbmb/MiniCPM5-2B-GGUF) · [ModelScope](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-2B-GGUF) |
+| **MiniCPM5-2B-MLX** | MLX / 4bit，适用于 Apple Silicon | [Hugging Face](https://huggingface.co/openbmb/MiniCPM5-2B-MLX) · [ModelScope](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-2B-MLX) |
+| **MiniCPM5-2B-GPTQ** | GPTQ / 4bit 量化模型 | [Hugging Face](https://huggingface.co/openbmb/MiniCPM5-2B-GPTQ) · [ModelScope](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-2B-GPTQ) |
+| **MiniCPM5-2B-DSpark** | DSpark 草稿模型，用于推理加速 | [Hugging Face](https://huggingface.co/openbmb/MiniCPM5-2B-DSpark) · [ModelScope](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-2B-DSpark) |
 
 **MiniCPM5-1B**
 
-| HuggingFace | ModelScope |
-|---|---|
-| [MiniCPM5-1B](https://huggingface.co/openbmb/MiniCPM5-1B) | [MiniCPM5-1B](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-1B) |
-| [MiniCPM5-1B-SFT](https://huggingface.co/openbmb/MiniCPM5-1B-SFT) | [MiniCPM5-1B-SFT](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-1B-SFT) |
-| [MiniCPM5-1B-Base](https://huggingface.co/openbmb/MiniCPM5-1B-Base) | [MiniCPM5-1B-Base](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-1B-Base) |
-| [MiniCPM5-1B-GGUF](https://huggingface.co/openbmb/MiniCPM5-1B-GGUF) | [MiniCPM5-1B-GGUF](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-1B-GGUF) |
-| [MiniCPM5-1B-MLX](https://huggingface.co/openbmb/MiniCPM5-1B-MLX) | [MiniCPM5-1B-MLX](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-1B-MLX) |
+| 模型 | 说明 | 下载 |
+| --- | --- | --- |
+| **MiniCPM5-1B** | BF16 正式版（经 RL + OPD 后训练） | [Hugging Face](https://huggingface.co/openbmb/MiniCPM5-1B) · [ModelScope](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-1B) |
+| **MiniCPM5-1B-SFT** | BF16 SFT 单独 checkpoint（RL / OPD 之前） | [Hugging Face](https://huggingface.co/openbmb/MiniCPM5-1B-SFT) · [ModelScope](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-1B-SFT) |
+| **MiniCPM5-1B-Base** | BF16 base checkpoint（仅预训练） | [Hugging Face](https://huggingface.co/openbmb/MiniCPM5-1B-Base) · [ModelScope](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-1B-Base) |
+| **MiniCPM5-1B-GGUF** | GGUF，适用于 llama.cpp / Ollama / LM Studio | [Hugging Face](https://huggingface.co/openbmb/MiniCPM5-1B-GGUF) · [ModelScope](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-1B-GGUF) |
+| **MiniCPM5-1B-MLX** | MLX / 4bit，适用于 Apple Silicon | [Hugging Face](https://huggingface.co/openbmb/MiniCPM5-1B-MLX) · [ModelScope](https://www.modelscope.cn/models/OpenBMB/MiniCPM5-1B-MLX) |
 
 **其他重点版本：**
 
@@ -153,7 +185,500 @@
 
 </details>
 
+
+## 🚀 MiniCPM5-15B-A2.5B
+
+
+### 简介
+
+MiniCPM5-15B-A2.5B 是稀疏混合专家（MoE）模型，面向原生端侧智能体设计。模型可在手机、PC 等本地设备上运行，在有限资源下提供通用工作、代码开发、工具调用与复杂推理能力；支持混合思考模式和长上下文，能够融入真实的个人工作流，并让数据与执行过程留在用户设备上。
+
+- **类型**：Causal Language Model
+- **架构**：`MiniCPM5MoEForCausalLM`
+- **参数数量**：总参数量 15B，激活参数 2.5B
+- **隐藏维度**：2,048
+- **词表大小**：130,560
+- **层数**：28
+- **门控注意力（Gated Attention）**：
+  - **注意力头（GQA）**：32 个 Q heads / 2 个 KV heads
+  - **Head Dimension**：128
+- **前馈网络**：
+  - **Layer 0**：Dense MLP，中间维度 8,192
+  - **Layer 1–27**：MoE
+    - **路由专家数量**：160
+    - **激活专家数量**：**16 Routed + 1 Shared**
+    - **专家中间维度**：512
+- **上下文长度**：524,288
+
+### 评测结果
+
+在总参数 15B、激活参数 2.5B 的规模下，MiniCPM5-15B-A2.5B 取得了出色的表现，超越 30B 级 MoE 模型与 10B 级 Dense 模型。在全部参与对比的 MoE 模型中，它在 36 项基准中有 22 项排名第一，覆盖通用知识、数学、代码、长文本、工具调用与智能体任务。即便与部分 30B 级 Dense 模型相比，其表现依然具有竞争力，展现出极高的能力密度。
+
+![MiniCPM5-15B-A2.5B 评测对比](./assets/minicpm5/minicpm5-15b-a2.5b/public_leaderboard_cn.png)
+
+### 训练流程
+
+MiniCPM5-15B-A2.5B 的训练过程是 **[UltraData 分级数据管理体系](https://arxiv.org/pdf/2602.09003)** 的一次实践，覆盖预训练、mid-training 与大规模后训练三个阶段。
+
+**预训练**采用逐级推进的训练配方，包含 stable training 与 decay training，用于建立核心语言能力。随后进入 **mid-training**，进一步强化目标能力并适配目标数据分布。部分训练语料已随模型开源为 [Ultra-FineWeb](https://huggingface.co/datasets/openbmb/Ultra-FineWeb)、[Ultra-FineWeb-L3](https://huggingface.co/datasets/openbmb/Ultra-FineWeb-L3)、[UltraX](https://huggingface.co/datasets/openbmb/UltraX-Preview)、[UltraData-Code](https://huggingface.co/datasets/openbmb/UltraData-Code) 与 [UltraData-Math](https://huggingface.co/datasets/openbmb/UltraData-Math)。
+
+我们进行了大规模后训练，以强化模型的智能体能力与通用能力。我们构造了数百万个包含复杂任务的可交互环境，并使用 JustRL-II 进行稳定的长程强化学习。随后，我们通过大规模多教师在线策略蒸馏（MOPD），把 22 个专家模型的能力整合进同一个发布模型。部分后训练数据已开源为 [UltraData-SFT-2605](https://huggingface.co/datasets/openbmb/UltraData-SFT-2605) 与 [UltraData-SFT-Agent-2609](https://huggingface.co/datasets/openbmb/UltraData-SFT-Agent-2609)。
+
+![MiniCPM5-15B-A2.5B 训练流程](./assets/minicpm5/minicpm5-15b-a2.5b/training_recipe.jpg)
+
+#### RL + OPD 带来了什么？
+
+**RL + OPD** 是 MiniCPM5-15B-A2.5B 后训练中的关键环节。
+
+在 **RL** 阶段，我们使用大规模强化学习 [JustRL II](https://panhaoxuan.notion.site/justrl-ii-small-llms-to-128k-reasoning-with-a-critic-cn)，支持模型在多样化的环境与任务中进行持续探索与策略迭代。针对 Agent、数学、代码和写作等方向，我们训练专用 RL teacher，拓展模型的能力边界。
+
+**OPD** 阶段，我们将 22 个 RL 训练所得到的专家模型合并为统一的通用模型，并结合离线数据生成策略，显著提升了多教师策略蒸馏（MOPD）的训练效率。训练方式上，我们在 response 序列的每个位置分别对学生模型和教师模型的全词表概率分布计算反向 KL 散度作为优势估计值，替代原有的 verification-based advantage；训练数据上，我们的 OPD 直接复用各 RL teacher 训练时 prompt 作为蒸馏数据，无需额外构造语料。
+
+在下图所示的 Agent 基准测试中，RL + OPD 相较于 SFT 基线平均提升 **↑7.85** 分。
+
+![MiniCPM5-15B-A2.5B RL + OPD 增益](./assets/minicpm5/minicpm5-15b-a2.5b/rl_opd_gain.png)
+
+### 快速上手
+
+
+我们建议在生成时使用以下采样参数组合：
+
+- 通用任务：
+  - 思考模式：`temperature=1.0, top_p=0.95, min_p=0.0`。如果遇到重复输出，请尝试：`temperature=1.0, top_p=0.95, min_p=0.0, repetition_penalty=1.05`。
+  - 非思考模式：`temperature=0.7, top_p=0.80, top_k=20, min_p=0.0, presence_penalty=1.5, repetition_penalty=1.0`。
+- 创意写作任务：
+  - 思考模式：`temperature=0.7, top_p=0.95, min_p=0.0, repetition_penalty=1.05`。
+  - 非思考模式：`temperature=0.7, top_p=0.80, top_k=20, min_p=0.0, presence_penalty=0.5, repetition_penalty=1.0`。
+
+请注意，不同推理框架对采样参数的支持程度有所差异。
+
+#### vLLM
+
+**安装**：
+
+MiniCPM5-15B-A2.5B 支持直接使用 [vLLM](https://github.com/vllm-project/vllm) 进行推理，请使用包含 [PR #69127](https://github.com/vllm-project/vllm/pull/69127) 和 [PR #69128](https://github.com/vllm-project/vllm/pull/69128) 的最新 main 分支：
+
+```bash
+git clone https://github.com/vllm-project/vllm.git
+cd vllm
+pip install -e .
+```
+
+或使用最新的 nightly wheel：
+
+```bash
+uv pip install -U vllm --torch-backend=auto --extra-index-url https://wheels.vllm.ai/nightly
+```
+
+**标准模式**：以下命令启动一个 OpenAI 兼容的 API 服务，默认上下文长度为 524,288 tokens。若显存不足，可增大 `--tensor-parallel-size` 或减小 `--max-model-len`：
+
+```bash
+vllm serve openbmb/MiniCPM5-15B-A2.5B --served-model-name MiniCPM5-15B-A2.5B --port 8000
+```
+
+也可以使用 4bit 量化版本 [MiniCPM5-15B-A2.5B-GPTQ](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GPTQ)，只需替换模型路径即可。
+
+**投机采样（DSpark）**：我们同步开源了为 MiniCPM5-15B-A2.5B 训练的 DSpark 草稿模型 [MiniCPM5-15B-A2.5B-DSpark](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-DSpark)。在 vLLM 中启用后可加速解码，且不改变目标模型的输出。使用参数 `--speculative-config '{"method":"dspark","model":"openbmb/MiniCPM5-15B-A2.5B-DSpark","num_speculative_tokens":7}'` 启用：
+
+```bash
+vllm serve openbmb/MiniCPM5-15B-A2.5B --served-model-name MiniCPM5-15B-A2.5B --port 8000 \
+  --speculative-config '{"method":"dspark","model":"openbmb/MiniCPM5-15B-A2.5B-DSpark","num_speculative_tokens":7}'
+```
+
+**工具调用模式：** 你可以使用参数 `--enable-auto-tool-choice --tool-call-parser minicpm5 --reasoning-parser qwen3` 启用工具调用。
+
+```bash
+vllm serve openbmb/MiniCPM5-15B-A2.5B --served-model-name MiniCPM5-15B-A2.5B --port 8000 \
+  --enable-auto-tool-choice --tool-call-parser minicpm5 --reasoning-parser qwen3
+```
+
+**请求示例**：
+
+```bash
+curl http://localhost:8000/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "MiniCPM5-15B-A2.5B",
+    "messages": [{"role": "user", "content": "你是谁？可以简单介绍一下自己吗？"}],
+    "max_tokens": 512, "temperature": 1.0, "top_p": 0.95
+  }'
+```
+
+工具调用请求和 Agent 接入示例见下方[工具调用与 Agent 接入](#工具调用与-agent-接入)。
+
+#### SGLang
+
+**安装**：
+
+MiniCPM5-15B-A2.5B 支持直接使用 [SGLang](https://github.com/sgl-project/sglang) 进行推理，请使用包含 [PR #52071](https://github.com/sgl-project/sglang/pull/52071) 和 [PR #52072](https://github.com/sgl-project/sglang/pull/52072) 的最新 main 分支：
+```bash
+git clone https://github.com/sgl-project/sglang.git
+cd sglang
+pip install -e "python[all]"
+```
+
+**标准模式**：以下命令启动一个 OpenAI 兼容的 API 服务，默认上下文长度为 524,288 tokens。若显存不足，可增大 `--tp-size` 或减小 `--context-length`：
+
+```bash
+python -m sglang.launch_server --model-path openbmb/MiniCPM5-15B-A2.5B --served-model-name MiniCPM5-15B-A2.5B --port 8000
+```
+
+也可以使用 4bit 量化版本 [MiniCPM5-15B-A2.5B-GPTQ](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GPTQ)，只需替换模型路径即可。
+
+**投机采样（DSpark）**：我们同步开源了为 MiniCPM5-15B-A2.5B 训练的 DSpark 草稿模型 [MiniCPM5-15B-A2.5B-DSpark](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-DSpark)。在 SGLang 中启用后可加速解码，且不改变目标模型的输出。使用参数 `--speculative-algorithm DSPARK --speculative-draft-model-path openbmb/MiniCPM5-15B-A2.5B-DSpark --speculative-dspark-block-size 7`启用：
+
+```bash
+python -m sglang.launch_server --model-path openbmb/MiniCPM5-15B-A2.5B --served-model-name MiniCPM5-15B-A2.5B --port 8000 \
+  --speculative-algorithm DSPARK --speculative-draft-model-path openbmb/MiniCPM5-15B-A2.5B-DSpark --speculative-dspark-block-size 7
+```
+
+**工具调用模式：** 你可以使用参数 `--tool-call-parser minicpm5 --reasoning-parser qwen3` 启用工具调用。
+
+```bash
+python -m sglang.launch_server --model-path openbmb/MiniCPM5-15B-A2.5B --served-model-name MiniCPM5-15B-A2.5B --port 8000 \
+  --tool-call-parser minicpm5 --reasoning-parser qwen3
+```
+
+**请求示例**：
+
+```bash
+curl http://localhost:8000/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "MiniCPM5-15B-A2.5B",
+    "messages": [{"role": "user", "content": "你是谁？可以简单介绍一下自己吗？"}],
+    "max_tokens": 512, "temperature": 1.0, "top_p": 0.95
+  }'
+```
+
+工具调用请求和 Agent 接入示例见下方[工具调用与 Agent 接入](#工具调用与-agent-接入)。
+
+#### Llama.cpp
+
+**安装**：
+
+使用官方 [llama.cpp b12847](https://github.com/ggml-org/llama.cpp/releases/tag/b12847) 或更新版本运行 GGUF 模型。以下命令从官方仓库编译 `llama-server`。
+
+```bash
+git clone https://github.com/ggml-org/llama.cpp.git
+cd llama.cpp
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=ON
+cmake --build build --config Release --target llama-server -j
+```
+
+若仅使用 CPU，请去掉 `-DGGML_CUDA=ON`。编译产物位于 `./build/bin/` 下，进入该目录后执行以下命令：
+
+**部署**：以下命令使用 Q4_K_M 量化权重启动一个 OpenAI 兼容的 API 服务：
+
+```bash
+./llama-server -m MiniCPM5-15B-A2.5B-Q4_K_M.gguf -a MiniCPM5-15B-A2.5B --port 8080 -ngl 99 -fa on --min-p 0 -c 8192 --jinja
+```
+
+其中 `-c 8192` 将上下文长度设为 8192，可根据需要修改。llama.cpp 默认设置 `min_p=0.05`，会丢弃概率低于最高概率 token 5% 的 token。使用 `--min-p 0` 关闭目标模型的 min-p 采样过滤，可一定程度上减少复读的概率。
+
+<details>
+<summary>其他权重部署方式</summary>
+
+若显存充足，可将 `-m` 替换为未量化的 `MiniCPM5-15B-A2.5B-BF16.gguf`：
+
+```bash
+./llama-server -m MiniCPM5-15B-A2.5B-BF16.gguf -a MiniCPM5-15B-A2.5B --port 8080 -ngl 99 -fa on --min-p 0 -c 8192 --jinja
+```
+
+或使用更高精度的量化权重 [MiniCPM5-15B-A2.5B-Q8_0.gguf](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF/blob/main/MiniCPM5-15B-A2.5B-Q8_0.gguf)：
+
+```bash
+./llama-server -m MiniCPM5-15B-A2.5B-Q8_0.gguf -a MiniCPM5-15B-A2.5B --port 8080 -ngl 99 -fa on --min-p 0 -c 8192 --jinja
+```
+
+</details>
+
+**投机采样（DSpark）**：我们同步开源了 GGUF 版本的 DSpark 草稿模型 [MiniCPM5-15B-A2.5B-DSpark-GGUF](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-DSpark-GGUF)。使用以下命令启动：
+
+```bash
+./llama-server -m MiniCPM5-15B-A2.5B-Q4_K_M.gguf -a MiniCPM5-15B-A2.5B --port 8080 -ngl 99 -fa on --min-p 0 -c 8192 --jinja \
+ -md MiniCPM5-15B-A2.5B-DSpark.gguf --spec-type draft-dspark --spec-draft-n-max 7 --spec-draft-p-min 0 --n-gpu-layers-draft 99
+```
+
+其中 `--spec-draft-n-max` 控制每轮投机解码中草稿模型最多预测的 token 数，最大为 7。如果使用量化后的模型，接受率可能降低，此时可适当调低该值（例如 2）以获得更高吞吐。
+
+**请求示例**：
+
+```bash
+curl http://localhost:8080/v1/chat/completions \
+    -H "Content-Type: application/json" \
+    -d '{
+        "model": "MiniCPM5-15B-A2.5B",
+        "messages": [{"role": "user", "content": "你是谁？可以简单介绍一下自己吗？"}],
+        "temperature": 1.0, "top_p": 0.95, "min_p": 0.0, "max_tokens": 512
+    }'
+```
+
+Llama.cpp 的工具调用模式请参考 [Llama.cpp 指南的工具调用部分](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/llama_cpp.md#tool-calling)。
+
+#### Transformers
+
+```bash
+# MiniCPM5 支持已包含在 Transformers 5.25.0 及更新版本中
+pip install -U "transformers>=5.25.0" accelerate torch
+```
+
+```python
+from transformers import AutoModelForCausalLM, AutoTokenizer
+model_id = "openbmb/MiniCPM5-15B-A2.5B"
+tokenizer = AutoTokenizer.from_pretrained(model_id)
+model = AutoModelForCausalLM.from_pretrained(model_id, dtype="auto", device_map="auto")
+messages = [{"role": "user", "content": "你是谁？可以简单介绍一下自己吗？"}]
+inputs = tokenizer.apply_chat_template(
+    messages,
+    tokenize=True,
+    add_generation_prompt=True,
+    enable_thinking=True, # 使用 enable_thinking=False 关闭 think 模式
+    return_dict=True,
+    return_tensors="pt",
+).to(model.device)
+outputs = model.generate(**inputs, max_new_tokens=512)
+print(tokenizer.decode(outputs[0][inputs["input_ids"].shape[-1]:], skip_special_tokens=True))
+```
+
+### 工具调用与 Agent 接入
+
+MiniCPM5-15B-A2.5B 原生支持思考模式（Thinking Mode）、单轮并行多工具调用与多轮复杂 Agent 任务。
+
+#### 快速示例（默认开启思考 / 关闭思考）
+
+> **注意**：
+>
+> - 本模型默认**开启思考模式**（生成 `<think>...</think>` 后输出工具调用或正文）。如需关闭思考以降低延迟，请显式传入 `enable_thinking: false`（Chat Completions 传 `chat_template_kwargs: {"enable_thinking": false}`，Responses 传 `reasoning: {"effort": "none"}`，Anthropic Messages 传 `thinking: {"type": "disabled"}`）。
+> - 当前 `chat_template.jinja`**不会丢弃历史思考**。在多步工具调用与 Agent 轨迹中，**强烈建议将历史思考（`reasoning_content` / `reasoning` / `thinking`）随历史消息一并回传**，以保持推理连贯性并最大化 Prefix KV Cache 命中率。
+
+```python
+from openai import OpenAI
+
+client = OpenAI(base_url="http://localhost:8000/v1", api_key="EMPTY")
+
+tools = [{
+    "type": "function",
+    "function": {
+        "name": "get_weather",
+        "description": "Get current weather for a city.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "city": {"type": "string", "description": "City name"},
+                "unit": {"type": "string", "enum": ["celsius", "fahrenheit"]},
+            },
+            "required": ["city"],
+        },
+    },
+}]
+
+resp = client.chat.completions.create(
+    model="MiniCPM5-15B-A2.5B",
+    messages=[{"role": "user", "content": "请同时帮我查询北京和上海今天的天气（摄氏度）。"}],
+    tools=tools,
+    temperature=1.0, top_p=0.95,
+    max_tokens=2048,
+    # 如需关闭思考模式，取消下一行注释：
+    # extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+)
+print(resp.choices[0].message.tool_calls)
+```
+
+#### Agent Harness 接入
+
+已验证可通过开源管理工具 [**CC Switch**](https://github.com/farion1231/cc-switch) 便捷接入以下主流 Agent Harness：
+
+- **Claude Code**（Anthropic Messages 协议）
+
+- **Codex CLI / Desktop**（OpenAI Responses 协议，支持 `namespace` 多 Agent 工具透传）
+
+- **DeepSeek Harness**（支持 OpenAI Chat Completions / Responses / Anthropic Messages 三协议）
+
+- **腾讯 WorkBuddy**（OpenAI Chat Completions 协议）
+
+👉 完整的请求/参数/返回/错误格式规范、多轮并行调用与历史思考保留机制、`transformers` 本地适配、各 Harness 详细接入步骤与常见问题，请参阅 [工具调用完整指南](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/tool_usage.md)。
+
+### API 平台
+
+MiniCPM5-15B-A2.5B 也已上线 [MiniCPM 端侧开源模型开放平台](https://platform.modelbest.cn/)。该平台提供 MiniCPM 系列端侧开源模型的在线体验与云端 API 服务，覆盖文本、多模态、语音合成、实时通话与文档解析等模型，并兼容 OpenAI 接口规范。
+
+在控制台创建 API Key 后，将 Base URL 设为 `https://api.modelbest.cn/v1`、模型名填 `MiniCPM5-15B-A2.5B`，并填写你的 API Key，就可以直接调用。API Key 申请与完整调用说明见 [API 文档](https://platform.modelbest.cn/console/docs)。
+
+遇到问题或有建议，欢迎到 [Discord](https://discord.gg/3cGQn9b3YM) 或 [飞书群](https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=559o65ab-9086-442a-96c9-cf382e80b22d) 反馈。
+
+### iOS 平台部署
+
+MiniCPM5-15B-A2.5B 可以通过 MiniCPM-V-Apps 在 iOS 平台运行：
+
+1. 通过 TestFlight 安装 [MiniCPM-V-Apps](https://testflight.apple.com/join/yNKyFZwW)。
+
+2. 在模型列表中选择 MiniCPM5-15B-A2.5B 并下载。
+
+为了在iOS设备上以较快的速度运行，我们推荐使用量化版本：[`MiniCPM5-15B-A2.5B-Q3_gud-LCO-GGUF`](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q3_gud-LCO-GGUF)。
+App 与源码见 [MiniCPM-V-Apps 仓库](https://github.com/OpenBMB/MiniCPM-V-Apps)。具体的安装步骤与常见问题见 [在 iOS 平台使用 MiniCPM5-15B-A2.5B](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/minicpm5_on_ios.md)。
+
+### GitHub Cookbooks 与 Agent Skills
+
+MiniCPM5-15B-A2.5B 采用 MiniCPM5 MoE 架构（`MiniCPM5MoEForCausalLM`），已原生支持 Hugging Face Transformers（`minicpm5_moe`），无需 `trust_remote_code`；逐步部署与微调说明见下方 GitHub cookbooks；Agent Skills 以 GitHub 资源形式提供，供 Cursor、Claude Code 等 coding agent 按流程完成部署与验证。
+
+#### 部署
+
+| 后端            | 模型格式 / 适用场景                                           | Cookbook                                                                                                           | Agent Skill                                                                                                     |
+| --------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| HF Transformers | BF16 / FP16，本地 Python 推理，GPU + CPU                      | [transformers.md](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/transformers.md) | [SKILL.md](https://github.com/OpenBMB/MiniCPM/blob/main/skills/minicpm5-15b-a2p5b-deploy-transformers/SKILL.md) |
+| vLLM            | BF16 / FP16 OpenAI server                                     | [vllm.md](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/vllm.md)                 | [SKILL.md](https://github.com/OpenBMB/MiniCPM/blob/main/skills/minicpm5-15b-a2p5b-deploy-vllm/SKILL.md)         |
+| SGLang          | BF16 / FP16 OpenAI server，推荐用于 tool calling              | [sglang.md](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/sglang.md)             | [SKILL.md](https://github.com/OpenBMB/MiniCPM/blob/main/skills/minicpm5-15b-a2p5b-deploy-sglang/SKILL.md)       |
+| llama.cpp       | GGUF，CPU/GPU 本地推理                                        | [llama_cpp.md](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/llama_cpp.md)       | [SKILL.md](https://github.com/OpenBMB/MiniCPM/blob/main/skills/minicpm5-15b-a2p5b-deploy-llama-cpp/SKILL.md)    |
+| Ollama          | GGUF，本地端侧运行                                            | [ollama.md](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/ollama.md)             | [SKILL.md](https://github.com/OpenBMB/MiniCPM/blob/main/skills/minicpm5-15b-a2p5b-deploy-ollama/SKILL.md)       |
+| LM Studio       | GGUF，Mac 桌面应用与 OpenAI server                            | [lmstudio.md](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/lmstudio.md)         | [SKILL.md](https://github.com/OpenBMB/MiniCPM/blob/main/skills/minicpm5-15b-a2p5b-deploy-lmstudio/SKILL.md)     |
+| MLX             | MLX / 4bit，Apple Silicon 本地推理                            | [mlx.md](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/mlx.md)                   | [SKILL.md](https://github.com/OpenBMB/MiniCPM/blob/main/skills/minicpm5-15b-a2p5b-deploy-mlx/SKILL.md)          |
+| vLLM Ascend     | BF16 / FP16 OpenAI server                                     | [vllm_ascend.md](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/vllm_ascend.md)   | [SKILL.md](https://github.com/OpenBMB/MiniCPM/blob/main/skills/minicpm5-15b-a2p5b-deploy-vllm-ascend/SKILL.md)  |
+| LiteRT-LM       | `.litertlm` 端侧运行时：桌面 / server，CPU + GPU | [litert.md](https://github.com/OpenBMB/MiniCPM/blob/main/docs/deployment/minicpm5-15b-a2.5b/litert.md)             | [SKILL.md](https://github.com/OpenBMB/MiniCPM/blob/main/skills/minicpm5-15b-a2p5b-deploy-litert/SKILL.md)       |
+
+#### 微调
+
+| 框架          | 适用场景        | Cookbook                                                                                                         | Agent Skill                                                                                                       |
+| ------------- | --------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| TRL + PEFT    | LoRA / SFT 微调 | [trl.md](https://github.com/OpenBMB/MiniCPM/blob/main/docs/finetune/minicpm5-15b-a2.5b/trl.md)                   | [SKILL.md](https://github.com/OpenBMB/MiniCPM/blob/main/skills/minicpm5-15b-a2p5b-finetune-trl/SKILL.md)          |
+| LLaMA-Factory | 微调            | [llamafactory.md](https://github.com/OpenBMB/MiniCPM/blob/main/docs/finetune/minicpm5-15b-a2.5b/llamafactory.md) | [SKILL.md](https://github.com/OpenBMB/MiniCPM/blob/main/skills/minicpm5-15b-a2p5b-finetune-llamafactory/SKILL.md) |
+| ms-swift      | 微调            | [ms_swift.md](https://github.com/OpenBMB/MiniCPM/blob/main/docs/finetune/minicpm5-15b-a2.5b/ms_swift.md)         | [SKILL.md](https://github.com/OpenBMB/MiniCPM/blob/main/skills/minicpm5-15b-a2p5b-finetune-ms-swift/SKILL.md)     |
+| unsloth       | 微调            | [unsloth.md](https://github.com/OpenBMB/MiniCPM/blob/main/docs/finetune/minicpm5-15b-a2.5b/unsloth.md)           | [SKILL.md](https://github.com/OpenBMB/MiniCPM/blob/main/skills/minicpm5-15b-a2p5b-finetune-unsloth/SKILL.md)      |
+
+#### 其他支持的框架
+
+除上文列出的部署与微调框架外，MiniCPM5-15B-A2.5B 也支持通过 FlagOS 进行多芯片部署，包括面向**平头哥（T-Head）、NVIDIA、华为昇腾、海光、昆仑芯、沐曦、摩尔线程和天数智芯的 BF16 版本**，以及面向 **ARM CPU 的 W4A8 版本**。
+
+##### FlagOS 介绍
+
+FlagOS 是一套完全开源的系统软件栈，旨在打通「模型-系统-芯片」三层，构建开放协作的技术生态。它支持在多种 AI 加速芯片上实现「一次开发，跨芯运行」，释放硬件计算潜力，消除不同厂商软件栈之间的生态割裂，大幅降低 AI 应用的迁移与维护成本。FlagOS 的使命是推动 AI 计算的开放，降低全球范围内 AI 使用与创新的门槛。
+
+官网：[flagos.io](https://flagos.io/) · 开发者文档：[docs.flagos.io](https://docs.flagos.io/zh-cn/latest/)
+
+<details>
+<summary>FlagOS 多芯片支持与使用方式</summary>
+
+##### FlagOS 多芯片支持与下载
+
+FlagRelease 提供跨 AI 芯片架构的模型迁移、适配、评测与发布工具。请根据目标硬件，在下表中选择对应版本。
+
+| 芯片 / 平台      | 精度 | MiniCPM5-15B-A2.5B                                                                                                                                                                            |
+| ---------------- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 平头哥（T-Head） | BF16 | [ModelScope](https://modelscope.cn/models/FlagRelease/MiniCPM5-15B-A2.5B-BF16-zhenwu-FlagOS) / [Hugging Face](https://huggingface.co/FlagRelease/MiniCPM5-15B-A2.5B-BF16-zhenwu-FlagOS)       |
+| NVIDIA           | BF16 | [ModelScope](https://modelscope.cn/models/FlagRelease/MiniCPM5-15B-A2.5B-BF16-nvidia-FlagOS) / [Hugging Face](https://huggingface.co/FlagRelease/MiniCPM5-15B-A2.5B-BF16-nvidia-FlagOS)       |
+| 华为昇腾         | BF16 | [ModelScope](https://modelscope.cn/models/FlagRelease/MiniCPM5-15B-A2.5B-BF16-ascend-FlagOS) / [Hugging Face](https://huggingface.co/FlagRelease/MiniCPM5-15B-A2.5B-BF16-ascend-FlagOS)       |
+| 海光             | BF16 | [ModelScope](https://modelscope.cn/models/FlagRelease/MiniCPM5-15B-A2.5B-BF16-hygon-FlagOS) / [Hugging Face](https://huggingface.co/FlagRelease/MiniCPM5-15B-A2.5B-BF16-hygon-FlagOS)         |
+| 昆仑芯           | BF16 | [ModelScope](https://modelscope.cn/models/FlagRelease/MiniCPM5-15B-A2.5B-BF16-kunlunxin-FlagOS) / [Hugging Face](https://huggingface.co/FlagRelease/MiniCPM5-15B-A2.5B-BF16-kunlunxin-FlagOS) |
+| 沐曦             | BF16 | [ModelScope](https://modelscope.cn/models/FlagRelease/MiniCPM5-15B-A2.5B-BF16-metax-FlagOS) / [Hugging Face](https://huggingface.co/FlagRelease/MiniCPM5-15B-A2.5B-BF16-metax-FlagOS)         |
+| 摩尔线程         | BF16 | [ModelScope](https://modelscope.cn/models/FlagRelease/MiniCPM5-15B-A2.5B-BF16-mthreads-FlagOS) / [Hugging Face](https://huggingface.co/FlagRelease/MiniCPM5-15B-A2.5B-BF16-mthreads-FlagOS)   |
+| 天数智芯         | BF16 | [ModelScope](https://modelscope.cn/models/FlagRelease/MiniCPM5-15B-A2.5B-BF16-iluvatar-FlagOS) / [Hugging Face](https://huggingface.co/FlagRelease/MiniCPM5-15B-A2.5B-BF16-iluvatar-FlagOS)   |
+| ARM CPU          | W4A8 | [ModelScope](https://modelscope.cn/models/FlagRelease/MiniCPM5-15B-A2.5B-W4A8-arm-FlagOS) / [Hugging Face](https://huggingface.co/FlagRelease/MiniCPM5-15B-A2.5B-W4A8-arm-FlagOS)             |
+
+ARM W4A8 版本有独立的部署流程，支持的设备、操作系统与推理命令请参考其 model card。
+
+##### FlagOS 安装与使用
+
+请先按所选平台 model card 的要求准备驱动与运行环境，并下载对应的模型文件。以下示例下载 **T-Head BF16 版本**：
+
+```bash
+python -m pip install --upgrade huggingface_hub
+hf download FlagRelease/MiniCPM5-15B-A2.5B-BF16-zhenwu-FlagOS \
+  --local-dir ./models/MiniCPM5-15B-A2.5B-BF16-zhenwu-FlagOS
+```
+
+其他平台请使用上表中对应的仓库。模型文件也可通过 ModelScope 获取。
+
+**方式一：使用 FlagRelease 镜像**
+
+如果所选 model card 提供了容器镜像：
+
+1. 拉取对应平台指定的镜像。
+2. 按要求配置设备映射和模型目录挂载，启动容器。
+3. 按 model card 中的命令与硬件配置运行推理示例或启动服务。
+
+**方式二：从源码安装**
+
+源码部署时，请使用所选 model card 指定的推理框架及各组件版本。FlagOS 提供了推理插件的安装指南：
+
+- **vLLM-plugin-FL**：[GitHub](https://github.com/flagos-ai/vllm-plugin-FL/blob/main/README.md)
+- **SGLang-plugin-FL**：[GitHub](https://github.com/flagos-ai/sglang-plugin-FL/blob/main/README.md)
+
+以下为 **T-Head + vLLM-plugin-FL** 的安装步骤。请先准备兼容的 PyTorch 版本与所需构建工具，再将 `MINICPM5_VLLM_REF`、`MINICPM5_PLUGIN_REF` 和 `MINICPM5_GEMS_REF` 设置为 T-Head model card 中指定的 tag 或 commit ID。
+
+```bash
+: "${MINICPM5_VLLM_REF:?Set the vLLM revision required by the model card}"
+: "${MINICPM5_PLUGIN_REF:?Set the vLLM-plugin-FL revision required by the model card}"
+: "${MINICPM5_GEMS_REF:?Set the FlagGems revision required by the model card}"
+
+# 1. 安装 T-Head 后端的 vLLM。
+git clone https://github.com/vllm-project/vllm.git
+cd vllm
+git checkout "$MINICPM5_VLLM_REF"
+VLLM_TARGET_DEVICE=empty python -m pip install -v --no-build-isolation --no-deps .
+cd ..
+
+# 2. 安装 vLLM-plugin-FL。
+git clone https://github.com/flagos-ai/vllm-plugin-FL.git
+cd vllm-plugin-FL
+git checkout "$MINICPM5_PLUGIN_REF"
+python -m pip install --no-build-isolation -e .
+cd ..
+
+# 3. 安装 FlagGems。
+git clone https://github.com/flagos-ai/FlagGems.git
+cd FlagGems
+git checkout "$MINICPM5_GEMS_REF"
+python -m pip install --no-build-isolation -e .
+cd ..
+```
+
+请根据平台需要安装 [FlagTree 编译器](https://github.com/flagos-ai/FlagTree) 和 [FlagCX 通信库](https://github.com/flagos-ai/FlagCX)。运行推理前，请先应用模型所需的补丁与环境配置。
+
+**运行推理**
+
+以下文本生成示例使用已下载的 BF16 模型文件，运行在已配置好、支持 MiniCPM5-15B-A2.5B 的 **T-Head vLLM-plugin-FL 环境**中。将其保存为 `inference.py`，并根据硬件与 model card 的要求，在 `LLM` 调用中设置 `tensor_parallel_size` 等运行参数。
+
+```python
+from vllm import LLM, SamplingParams
+
+
+if __name__ == "__main__":
+    prompts = ["Explain why the sky appears blue."]
+    sampling_params = SamplingParams(max_tokens=512, temperature=0.0)
+
+    llm = LLM(
+        model="./models/MiniCPM5-15B-A2.5B-BF16-zhenwu-FlagOS",
+        trust_remote_code=True,
+    )
+    outputs = llm.generate(prompts, sampling_params)
+    for output in outputs:
+        print(f"Prompt: {output.prompt!r}")
+        print(f"Generated: {output.outputs[0].text!r}")
+```
+
+```bash
+VLLM_PLUGINS=fl python inference.py
+```
+
+</details>
+
+
 ## 🚀 MiniCPM5-2B
+
+> MiniCPM5-2B 是 MiniCPM5 系列的第二个模型，它面向本地助手、coding agent、工具调用流程以及需要紧凑模型的推理场景，在较小部署成本下提供原生长上下文能力。
+
+<details>
+<summary> 点击展开：亮点、简介、评测、推理 </summary>
+
+### 亮点
+
+我们正式发布 **MiniCPM5-2B**，这是继 [MiniCPM5-1B](https://huggingface.co/openbmb/MiniCPM5-1B) 之后 **MiniCPM5** 系列的第二个模型。它是一款面向端侧、本地部署和资源受限场景的 2B 稠密 Transformer，能够达到同尺寸开源模型 SOTA 水平。
+
+🏆 **同尺寸开源模型 SOTA**：与同尺寸优秀开源模型相比，MiniCPM5-2B 在该对比范围内达到 SOTA 水平，整体表现可与 4B 级模型竞争，并在代码、数学、长文本、工具调用和 Agent 任务上展现出明显优势。
+
+![MiniCPM5-2B 各领域能力对比](./assets/minicpm5/minicpm5_2b_public_leaderboard_radar_cn.png)
+
+📂 **开放高质量数据**：与模型一同开源其背后的高质量训练数据，均属于 [UltraData](https://openbmb.cn/ultradata/) 数据体系：[UltraX](https://huggingface.co/datasets/openbmb/UltraX-Preview)，高质量网页预训练数据集；[UltraData-Code](https://huggingface.co/datasets/openbmb/UltraData-Code)，L0–L3 分级代码治理，推动代码能力显著跃升；[UltraData-SFT-Agent-2609](https://huggingface.co/datasets/openbmb/UltraData-SFT-Agent-2609)，50 万 Agent 训练样本，赋能端侧 Agent 综合能力提升；[UltraData-RL-2609](https://huggingface.co/datasets/openbmb/UltraData-RL-2609)，超 8 万条高质量 RL 训练样本，覆盖数学、代码、通用知识与长文本推理。
 
 ### 简介
 
@@ -346,9 +871,6 @@ MiniCPM5-2B 使用**标准** `LlamaForCausalLM` **架构**，主流推理引擎�
 FlagOS 社区致力于打造面向多种 AI 芯片的统一、开源的系统软件栈，包括大型算子库、统一AI编译器、并行训推框架、统一通信库等核心开源项目，构建「模型-系统-芯片」三层贯通的开放技术生态，通过“一次开发跨芯迁移”释放硬件计算潜力，打破不同芯片软件栈之间生态隔离，有效降低开发者的迁移成本。FlagOS 社区构建人工智能软硬件生态，突破单一闭源垄断，推动AI硬件技术大范围落地发展，立足中国、拥抱全球合作。
 
 官网速递：[https://flagos.io](https://flagos.io/)
-
-<details>
-<summary>FlagOS 多 AI 芯片支持与使用方式</summary>
 
 ##### FlagOS 多 AI 芯片支持
 
