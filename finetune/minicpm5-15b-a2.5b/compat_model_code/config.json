@@ -1,0 +1,41 @@
+{
+    "_name_or_path": "openbmb/MiniCPM5-15B-A2.5B",
+    "architectures": [
+        "MiniCPM5MoEForCausalLM"
+    ],
+    "auto_map": {
+        "AutoConfig": "configuration_minicpm.MiniCPM5MoEConfig",
+        "AutoModel": "modeling_minicpm.MiniCPM5MoEModel",
+        "AutoModelForCausalLM": "modeling_minicpm.MiniCPM5MoEForCausalLM",
+        "AutoModelForSeq2SeqLM": "modeling_minicpm.MiniCPM5MoEForCausalLM",
+        "AutoModelForSequenceClassification": "modeling_minicpm.MiniCPM5MoEForSequenceClassification"
+    },
+    "bos_token_id": 0,
+    "eos_token_id": [1, 130073],
+    "pad_token_id": 1,
+    "hidden_act": "silu",
+    "hidden_size": 2048,
+    "initializer_range": 0.02,
+    "intermediate_size": 8192,
+    "max_position_embeddings": 524288,
+    "model_type": "minicpm5_moe",
+    "num_attention_heads": 32,
+    "num_hidden_layers": 28,
+    "num_key_value_heads": 2,
+    "rms_norm_eps": 1e-06,
+    "rope_scaling": null,
+    "rope_theta": 5000000,
+    "tie_word_embeddings": false,
+    "torch_dtype": "bfloat16",
+    "transformers_version": "5.6.2",
+    "use_cache": true,
+    "vocab_size": 130560,
+    "head_dim": 128, 
+    "moe_intermediate_size": 512,
+    "n_routed_experts": 160,
+    "n_shared_experts": 1,
+    "num_experts_per_tok": 16,
+    "first_k_dense_replace": 1,
+    "routed_scaling_factor": 3.66,
+    "use_gated_attention": true
+}
