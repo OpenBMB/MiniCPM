@@ -216,6 +216,8 @@ MiniCPM5-15B-A2.5B 是稀疏混合专家（MoE）模型，面向原生端侧智�
 
 ![MiniCPM5-15B-A2.5B 评测对比](./assets/minicpm5/minicpm5-15b-a2.5b/public_leaderboard_cn.png)
 
+复现 IMO 2026 评测所需的代码和运行说明见 [`eval/imo-harness`](./eval/imo-harness/README_cn.md)。
+
 ### 训练流程
 
 MiniCPM5-15B-A2.5B 的训练过程是 **[UltraData 分级数据管理体系](https://arxiv.org/pdf/2602.09003)** 的一次实践，覆盖预训练、mid-training 与大规模后训练三个阶段。
