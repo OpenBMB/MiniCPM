@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "imo-harness"
+version = "0.3.2"
+description = "Minimal proof512 generation, verification and refinement with a local mock API"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["requests>=2.32,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "build>=1,<2", "ruff>=0.14,<1"]
+
+[project.scripts]
+imo-harness = "imo_harness.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+imo_harness = ["resources/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["src/imo_harness/_math"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

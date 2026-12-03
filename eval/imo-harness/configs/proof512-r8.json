@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "problems": "../data/imo2026-problems.jsonl",
+  "seed": 0,
+  "policy": {
+    "api_concurrency": 2400,
+    "prompt_style": "long",
+    "proof_gen_max_tokens": 524288,
+    "verify_max_tokens": 524288,
+    "n_proof_gen": 512,
+    "gen_replenish": "off",
+    "n_verify_initial": 4,
+    "n_verify_top32_total": 8,
+    "n_verify_perfect_total": 16,
+    "n_verify_final_total": 64,
+    "funnel_top32": 32,
+    "funnel_top16": 16,
+    "n_refine_source_proofs": 16,
+    "n_refine_per_proof": 8,
+    "n_verify_analyses": 4,
+    "max_rounds": 8,
+    "solve_verify_threshold": 64,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": -1,
+    "max_invalid_verify_retries": 3,
+    "max_proof_chars": 100000,
+    "verify_max_proof_chars": 80000,
+    "max_tail_repetition": 0.85,
+    "min_valid_for_ranking": 8
+  }
+}

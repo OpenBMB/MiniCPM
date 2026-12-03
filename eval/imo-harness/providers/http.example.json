@@ -1,0 +1,11 @@
+{
+  "endpoint": {
+    "base_url": "",
+    "api": "chat",
+    "model": "MiniCPM5-15B-A2.5B",
+    "key_env": "MODEL_API_KEY",
+    "connect_timeout": 30,
+    "read_timeout": 3900,
+    "max_attempts": 1
+  }
+}

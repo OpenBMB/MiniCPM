@@ -214,6 +214,8 @@ With only 15B total and 2.5B activated parameters, MiniCPM5-15B-A2.5B achieves o
 
 ![MiniCPM5-15B-A2.5B evaluation results](./assets/minicpm5/minicpm5-15b-a2.5b/public_leaderboard_en.png)
 
+See [`eval/imo-harness`](./eval/imo-harness/README.md) for the code and instructions to reproduce the IMO 2026 evaluation.
+
 ### Training Recipe
 
 The training of MiniCPM5-15B-A2.5B is a practice of **[UltraData Tiered Data Management](https://arxiv.org/pdf/2602.09003)**, covering three stages: pre-training, mid-training, and large-scale post-training.
