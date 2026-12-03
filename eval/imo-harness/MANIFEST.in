@@ -1,0 +1,11 @@
+include README.md README_cn.md
+recursive-include configs *.json
+include providers/http.example.json
+recursive-include scripts *.py
+recursive-include tests *.py
+recursive-include src/imo_harness/resources *.json
+prune data
+include data/imo2026-problems.jsonl
+include data/imo2026-final-outputs/final_outputs.jsonl
+prune .ruff_cache
+global-exclude AGENTS.md
