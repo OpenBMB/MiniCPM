@@ -4,6 +4,20 @@
 
 A generation–verification–refinement (GVR) harness for the six IMO 2026 problems, with retained final proofs from **MiniCPM5-15B-A2.5B**. It provides a local synthetic mock for checking execution and a Chat Completions client for running a real model. Requires Python 3.10 or later.
 
+## How GVR works
+
+1. **Generate:** sample an initial pool of candidate proofs for each problem, with 512 proofs per problem by default, configurable via `n_proof_gen`.
+2. **Verify:** review candidates repeatedly, filter invalid outputs, and rank candidates using internal verification results. The configured funnel starts with 4 reviews per candidate, extends the top 32 to 8 and the top 16 to 16; candidates with consistently perfect reviews receive up to 64 reviews.
+3. **Refine:** use verification feedback to improve promising candidates. Later rounds refine up to 16 source proofs with 8 variants each, then repeat verification. A problem stops when a candidate reaches the configured internal solved threshold (64 scores of `1`) or its round budget is exhausted.
+
+| Code | Responsibility |
+| --- | --- |
+| [src/imo_harness/engine.py](src/imo_harness/engine.py) — `MathEngine` | GVR scheduling, response application, refinement rounds, final selection, and engine checkpoint state. |
+| [src/imo_harness/_math/core.py](src/imo_harness/_math/core.py) — `GVRMath` | Mathematical strategy: verification funnel, candidate ranking, and stopping rules. |
+| [src/imo_harness/_math/templates.py](src/imo_harness/_math/templates.py) | Generation, verification, and refinement prompts. |
+| [src/imo_harness/live.py](src/imo_harness/live.py) | Concurrent execution, checkpoint persistence, and response evidence. |
+| [src/imo_harness/cli.py](src/imo_harness/cli.py) | The installed `imo-harness` entry point and configuration loading. |
+
 ## Data
 
 | File | Contents |
@@ -23,6 +37,24 @@ Each final-output record has exactly five fields:
 
 The two JSONL files have matching problem IDs and question text. Runs load only the IDs and questions; retained proofs and external grades are not inputs to the GVR loop. The final-output directory contains only this six-line JSONL. Treat the historical snapshot as read-only.
 
+### Intermediate GVR data
+
+A separate dataset from the same historical run contains the full statements for all six problems, **3,067 candidate proofs**, and **18,705 internal self-verification records** with scores and feedback. Through each problem's frozen round, inclusive, it contains **2,939 candidates** and **17,937 verification records**.
+
+P3's eighth round is marked separately as part of the same run after its frozen round. For 16 refinements in that round, the input proof text matches multiple earlier candidates, so the source proof ID is left unset.
+
+The table uses checkpoints from the historical run with an initial budget of 128 candidates per problem. It counts records through the frozen round in `final_outputs.jsonl` for each problem, including unselected candidates and verifications scored zero. G and R count candidates from initial generation and later refinement, respectively; V counts all internal self-verification records within the included rounds. The verification count and mean for each final proof apply only to the selected candidate, whose ID is `source_proof_id` in the snapshot.
+
+| Problem ID | Included rounds | Generated candidates (G) | Self-verification records (V) | Refined candidates (R) | Frozen round | Final proof ID | Final proof verifications | Final proof mean (max 1) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| IMO2026-P1 | 1 | 128 | 700 | 0 | 1 | 11 | 64 | 1.0 |
+| IMO2026-P2 | 1–5 | 128 | 4,711 | 512 | 5 | 21 | 64 | 1.0 |
+| IMO2026-P3 | 1–7 | 128 | 5,376 | 768 | 7 | 37 | 16 | 0.71875 |
+| IMO2026-P4 | 1 | 127 | 626 | 0 | 1 | 22 | 64 | 1.0 |
+| IMO2026-P5 | 1 | 124 | 324 | 0 | 1 | 11 | 64 | 1.0 |
+| IMO2026-P6 | 1–8 | 128 | 6,200 | 896 | 8 | 54 | 64 | 0.9609375 |
+| **Total** | **23 problem-rounds** | **763** | **17,937** | **2,176** | — | — | — | — |
+
 ## Final-output scores
 
 Each problem is scored out of 7, for a maximum total of 42.
@@ -40,20 +72,6 @@ Each problem is scored out of 7, for a maximum total of 42.
 The **total score from human expert grading is 32/42, exceeding the [official IMO 2026 gold-medal cutoff](https://www.imo-official.org/editions/2026/) of 29/42 by 3 points**.
 
 GVR's internal verifier scores (`0`, `0.5`, `1`) are separate from the 0–7 assessment scale.
-
-## How GVR works
-
-1. **Generate:** sample an initial pool of candidate proofs for each problem, with 512 proofs per problem by default, configurable via `n_proof_gen`.
-2. **Verify:** review candidates repeatedly, filter invalid outputs, and rank candidates using internal verification results. The configured funnel starts with 4 reviews per candidate, extends the top 32 to 8 and the top 16 to 16; candidates with consistently perfect reviews receive up to 64 reviews.
-3. **Refine:** use verification feedback to improve promising candidates. Later rounds refine up to 16 source proofs with 8 variants each, then repeat verification. A problem stops when a candidate reaches the configured internal solved threshold (64 scores of `1`) or its round budget is exhausted.
-
-| Code | Responsibility |
-| --- | --- |
-| [src/imo_harness/engine.py](src/imo_harness/engine.py) — `MathEngine` | GVR scheduling, response application, refinement rounds, final selection, and engine checkpoint state. |
-| [src/imo_harness/_math/core.py](src/imo_harness/_math/core.py) — `GVRMath` | Mathematical strategy: verification funnel, candidate ranking, and stopping rules. |
-| [src/imo_harness/_math/templates.py](src/imo_harness/_math/templates.py) | Generation, verification, and refinement prompts. |
-| [src/imo_harness/live.py](src/imo_harness/live.py) | Concurrent execution, checkpoint persistence, and response evidence. |
-| [src/imo_harness/cli.py](src/imo_harness/cli.py) | The installed `imo-harness` entry point and configuration loading. |
 
 ## Run
 
