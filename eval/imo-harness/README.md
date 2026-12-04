@@ -24,6 +24,7 @@ A generation–verification–refinement (GVR) harness for the six IMO 2026 prob
 | --- | --- |
 | [data/imo2026-problems.jsonl](data/imo2026-problems.jsonl) | Six input records, each containing `problem_id` and the complete `question`. All three budget configurations use this file. |
 | [data/imo2026-final-outputs/final_outputs.jsonl](data/imo2026-final-outputs/final_outputs.jsonl) | Six retained final proofs, one per problem; 128 initial candidates per problem and a maximum of 8 rounds. |
+| [data/imo2026-gvr-process.tar.gz](data/imo2026-gvr-process.tar.gz) | Historical generation, self-verification, and refinement records through each problem's frozen round. |
 
 Each final-output record has exactly five fields:
 
@@ -39,9 +40,10 @@ The two JSONL files have matching problem IDs and question text. Runs load only 
 
 ### Intermediate GVR data
 
-A separate dataset from the same historical run contains the full statements for all six problems, **3,067 candidate proofs**, and **18,705 internal self-verification records** with scores and feedback. Through each problem's frozen round, inclusive, it contains **2,939 candidates** and **17,937 verification records**.
+The archive contains **20,876 records** from the same historical run through each problem's frozen round, inclusive: **2,939 generated or refined candidates** and **17,937 internal self-verification records**. It contains two files:
 
-P3's eighth round is marked separately as part of the same run after its frozen round. For 16 refinements in that round, the input proof text matches multiple earlier candidates, so the source proof ID is left unset.
+- `events.jsonl`: one generation (`G`), self-verification (`V`), or refinement (`R`) event per line. Verification records include scores and feedback.
+- `manifest.json`: round coverage, per-problem counts, references to the six final proofs, and the SHA-256 checksum of `events.jsonl`.
 
 The table uses checkpoints from the historical run with an initial budget of 128 candidates per problem. It counts records through the frozen round in `final_outputs.jsonl` for each problem, including unselected candidates and verifications scored zero. G and R count candidates from initial generation and later refinement, respectively; V counts all internal self-verification records within the included rounds. The verification count and mean for each final proof apply only to the selected candidate, whose ID is `source_proof_id` in the snapshot.
 
