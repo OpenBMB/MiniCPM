@@ -1,33 +1,23 @@
 # Deploy MiniCPM5-15B-A2.5B with vLLM
 
-MiniCPM5-15B-A2.5B can be served with [vLLM](https://github.com/vllm-project/vllm). Two upstream PRs are required: [PR #69127](https://github.com/vllm-project/vllm/pull/69127) for model support (merged 2026-11-29) and [PR #69128](https://github.com/vllm-project/vllm/pull/69128) for the `minicpm5` tool parser (merged 2026-11-30). Neither is in a PyPI release yet — `v0.34.0` predates both — so install the latest nightly wheel, a build of the latest source, or the nightly Docker image; the build must be newer than 2026-11-30.
+MiniCPM5-15B-A2.5B can be served with [vLLM](https://github.com/vllm-project/vllm) v0.35.0 or later. Both required upstream PRs are in that release: [PR #69127](https://github.com/vllm-project/vllm/pull/69127) for model support (merged 2026-11-29) and [PR #69128](https://github.com/vllm-project/vllm/pull/69128) for the `minicpm5` tool parser (merged 2026-11-30). v0.35.0 was released 2026-12-08; earlier releases predate both.
 
 ## Install vLLM
 
-**Option 1: nightly wheel**
+**Option 1: stable wheel**
 
 ```bash
-uv pip install -U vllm --torch-backend=auto --extra-index-url https://wheels.vllm.ai/nightly
+uv pip install -U "vllm>=0.35.0" --torch-backend=auto
 ```
 
-**Option 2: build from the latest source**
-
-```bash
-git clone https://github.com/vllm-project/vllm.git
-cd vllm
-uv pip install -e . --torch-backend=auto
-```
-
-**Option 3: nightly Docker image**
+**Option 2: Docker**
 
 ```bash
 docker run --gpus all --ipc=host -p 8000:8000 \
     -v ~/.cache/huggingface:/root/.cache/huggingface \
-    vllm/vllm-openai:nightly \
+    vllm/vllm-openai:latest \
     --model openbmb/MiniCPM5-15B-A2.5B --served-model-name MiniCPM5-15B-A2.5B
 ```
-
-The nightly wheel is rebuilt for every commit on vLLM `main`; the Docker image is rebuilt daily.
 
 ## Start the server
 
@@ -100,7 +90,7 @@ if __name__ == "__main__":
 ## Common issues
 
 - For a `model not found` response, run `curl -fsS http://127.0.0.1:8000/v1/models` and use the returned `id`. The example sets a stable API name even when the weights come from a local INT4 directory.
-- If vLLM rejects `--tool-call-parser minicpm5`, the environment that runs `vllm serve` has an older vLLM; reinstall the nightly wheel there.
+- If vLLM rejects `--tool-call-parser minicpm5`, the environment that runs `vllm serve` has an older vLLM; upgrade it to v0.35.0 or later there.
 - For a second turn after a Chat Completions tool call, append the returned assistant message and a tool message carrying the matching `tool_call_id`.
 
 [Agent skill for vLLM deployment](../../../skills/minicpm5-15b-a2p5b-deploy-vllm/SKILL.md)

@@ -258,18 +258,10 @@ MiniCPM5-15B-A2.5B 的训练过程是 **[UltraData 分级数据管理体系](htt
 
 **安装**：
 
-MiniCPM5-15B-A2.5B 支持直接使用 [vLLM](https://github.com/vllm-project/vllm) 进行推理，请使用包含 [PR #69127](https://github.com/vllm-project/vllm/pull/69127) 和 [PR #69128](https://github.com/vllm-project/vllm/pull/69128) 的最新 main 分支：
+MiniCPM5-15B-A2.5B 原生支持 [vLLM](https://github.com/vllm-project/vllm) v0.35.0 及之后的版本：
 
 ```bash
-git clone https://github.com/vllm-project/vllm.git
-cd vllm
-pip install -e .
-```
-
-或使用最新的 nightly wheel：
-
-```bash
-uv pip install -U vllm --torch-backend=auto --extra-index-url https://wheels.vllm.ai/nightly
+uv pip install -U "vllm>=0.35.0" --torch-backend=auto
 ```
 
 **标准模式**：以下命令启动一个 OpenAI 兼容的 API 服务，默认上下文长度为 524,288 tokens。若显存不足，可增大 `--tensor-parallel-size` 或减小 `--max-model-len`：

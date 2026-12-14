@@ -255,18 +255,10 @@ Please note that the support for sampling parameters varies across inference fra
 
 **Install**:
 
-MiniCPM5-15B-A2.5B can be used directly with [vLLM](https://github.com/vllm-project/vllm). Please use the latest main branch that includes [PR #69127](https://github.com/vllm-project/vllm/pull/69127) and [PR #69128](https://github.com/vllm-project/vllm/pull/69128):
+MiniCPM5-15B-A2.5B is natively supported by [vLLM](https://github.com/vllm-project/vllm) v0.35.0 and later:
 
 ```bash
-git clone https://github.com/vllm-project/vllm.git
-cd vllm
-pip install -e .
-```
-
-Or use the latest nightly wheel:
-
-```bash
-uv pip install -U vllm --torch-backend=auto --extra-index-url https://wheels.vllm.ai/nightly
+uv pip install -U "vllm>=0.35.0" --torch-backend=auto
 ```
 
 **Standard mode**: the following command starts an OpenAI-compatible API server with a default context length of 524,288 tokens. If you run out of GPU memory, increase `--tensor-parallel-size` or reduce `--max-model-len`:
