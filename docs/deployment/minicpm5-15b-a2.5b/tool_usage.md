@@ -75,7 +75,7 @@ vllm serve openbmb/MiniCPM5-15B-A2.5B \
   --port 8000
 ```
 
-> Deploying `MiniCPM5-15B-A2.5B` with vLLM requires a vLLM version that supports both the MiniCPM5 MoE model architecture and the latest `minicpm5` XML parser (including CDATA whitespace preservation). SGLang is the end-to-end verified recommended backend across all three protocols and Codex.
+> Deploying `MiniCPM5-15B-A2.5B` with vLLM requires vLLM v0.35.0 or later, which ships both the MiniCPM5 MoE model architecture and the `minicpm5` XML parser. SGLang is the end-to-end verified recommended backend across all three protocols and Codex.
 >
 > **Reasoning field name**: vLLM (0.30.0 and later) returns the reasoning text in `message.reasoning` (`delta.reasoning` when streaming), not `reasoning_content`. The `reasoning_content` examples in this guide follow SGLang.
 > 

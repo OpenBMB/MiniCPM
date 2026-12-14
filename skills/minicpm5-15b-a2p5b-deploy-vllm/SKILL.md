@@ -15,28 +15,20 @@ description: Run MiniCPM5-15B-A2.5B on NVIDIA GPUs with vLLM. Use for BF16 or GP
 
 ## Install vLLM
 
-Support is not yet in a PyPI release: [PR #69127](https://github.com/vllm-project/vllm/pull/69127) added the model and [PR #69128](https://github.com/vllm-project/vllm/pull/69128) the `minicpm5` tool parser, both merged into `main` (2026-11-29 and 2026-11-30), while `v0.34.0` predates them. Use a build newer than 2026-11-30.
+Install vLLM v0.35.0 or later: [PR #69127](https://github.com/vllm-project/vllm/pull/69127) added the model and [PR #69128](https://github.com/vllm-project/vllm/pull/69128) the `minicpm5` tool parser, and both are in that release (2026-12-08).
 
-**Option 1: nightly wheel**
-
-```bash
-uv pip install -U vllm --torch-backend=auto --extra-index-url https://wheels.vllm.ai/nightly
-```
-
-**Option 2: build from the latest source**
+**Option 1: stable wheel**
 
 ```bash
-git clone https://github.com/vllm-project/vllm.git
-cd vllm
-uv pip install -e . --torch-backend=auto
+uv pip install -U "vllm>=0.35.0" --torch-backend=auto
 ```
 
-**Option 3: nightly Docker image.** Pass the `vllm serve` arguments after the image name:
+**Option 2: Docker.** Pass the `vllm serve` arguments after the image name:
 
 ```bash
 docker run --gpus all --ipc=host -p 8000:8000 \
     -v ~/.cache/huggingface:/root/.cache/huggingface \
-    vllm/vllm-openai:nightly \
+    vllm/vllm-openai:latest \
     --model openbmb/MiniCPM5-15B-A2.5B --served-model-name MiniCPM5-15B-A2.5B
 ```
 
@@ -141,7 +133,7 @@ if __name__ == "__main__":
 ## Common issues
 
 - `model not found`: run `curl -fsS http://127.0.0.1:8000/v1/models` and use the returned `id`.
-- vLLM rejects `--tool-call-parser minicpm5` or the model architecture: the environment running `vllm serve` has an older vLLM; reinstall the nightly wheel there.
+- vLLM rejects `--tool-call-parser minicpm5` or the model architecture: the environment running `vllm serve` has an older vLLM; upgrade it to v0.35.0 or later.
 - Out of GPU memory: lower `--max-model-len`, raise `--tensor-parallel-size`, or switch to the INT4 checkpoint.
 
 ## Deployment guide
