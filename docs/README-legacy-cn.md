@@ -33,7 +33,7 @@ MiniCPM4-Survey 是由 [THUNLP](https://nlp.csai.tsinghua.edu.cn)、中国人民
 - 多步强化学习训练策略 — 我们提出了一个上下文管理器，以确保在促进有效推理的同时保留必要的信息，并构建了并行环境，维持强化学习训练高效。
 ##### 使用与演示案例
 
-详见[此处](./demo/minicpm4/SurveyGeneration/README.md)
+详见[此处](../demo/minicpm4/SurveyGeneration/README.md)
 
 ##### 评估
 
@@ -62,7 +62,7 @@ MiniCPM4-MCP 是由[清华大学自然语言处理实验室（THUNLP）](https:/
 
 ##### 使用与演示案例
 
-详见[此处](./demo/minicpm4/MCP/README.md)
+详见[此处](../demo/minicpm4/MCP/README.md)
 
 ##### 评估
 
