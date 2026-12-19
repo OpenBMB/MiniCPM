@@ -137,6 +137,7 @@ First iter is slow (~13 s, JIT compile); subsequent iters < 600 ms.
 ## Inference
 
 ```python
+import torch
 from unsloth import FastLanguageModel
 model, tok = FastLanguageModel.from_pretrained(
     model_name="./runs/minicpm5_unsloth",       # path to adapter
