@@ -122,6 +122,7 @@ trainable params: model-size dependent (about 1% with the recipe below)
 ## Inference with the LoRA adapter
 
 ```python
+import torch
 from peft import PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
