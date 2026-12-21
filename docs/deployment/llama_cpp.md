@@ -48,12 +48,26 @@ In llama.cpp, the default `min_p=0.05` can lead to repetitive output: it filters
 | MiniCPM5-1B Think | 0.9 | 0.95 | reasoning, math, code, multi-step |
 | MiniCPM5-1B No-think | 0.7 | 0.95 | fast assistant, latency-bound |
 
+## Consumer-GPU performance tips
+
+The defaults above target a single interactive stream. On a laptop or consumer GPU with limited VRAM, three flags unlock most of the remaining headroom:
+
+- **FlashAttention** (`-fa on`): reduces attention memory traffic and speeds up long prompts noticeably; the gain grows with prompt length (short prompts are dominated by fixed launch overhead).
+- **KV-cache quantization** (`-ctk`/`-ctv`, requires `-fa on`): for MiniCPM5-2B the fp16 KV cache costs 43,008 B (~42 KiB) per token across its 42 layers, so a 32K context alone needs ~1.3 GiB. Quantizing the cache cuts that to ~22 KiB per token (`q8_0`) or ~12 KiB per token (`q4_0`), making 32K+ contexts or more parallel slots fit on 8 GB cards. `q8_0` is close to lossless; `q4_0` saves more memory for a small quality cost.
+- **Continuous batching** (`llama-server --parallel N`): serving multiple requests concurrently amortizes weight reads across sequences and raises aggregate throughput, at the cost of higher per-request latency. With `-np N`, the `-c` context pool is split across slots (e.g. `-c 32768 -np 16` gives 2,048 tokens of context per slot).
+
+```bash
+# Example: 8 GB consumer GPU, long context + concurrent serving
+llama-server -m MiniCPM5-2B-Q8_0.gguf --port 8080 -ngl 99 -c 32768 -np 16 \
+    -fa on -ctk q8_0 -ctv q8_0 --jinja
+```
+
 ## Build a GGUF from your own checkpoint
 
 If you've trained your own MiniCPM5-1B or MiniCPM5-2B variant (continue-pretraining, domain SFT, …) and want to publish a GGUF, the pipeline is:
 
 ```bash
-git clone --depth=1 https://github.com/ggerganov/llama.cpp.git
+git clone --depth=1 https://github.com/ggml-org/llama.cpp.git
 cd llama.cpp
 mkdir -p build && cd build
 
