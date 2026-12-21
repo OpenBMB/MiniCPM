@@ -27,7 +27,7 @@ brew install llama.cpp
 # Linux / cross-platform: pre-built binary
 curl -fsSL https://github.com/ggerganov/llama.cpp/releases/latest/download/llama-cli-linux.tar.gz | tar -xz
 # OR build from source:
-git clone --depth=1 https://github.com/ggerganov/llama.cpp.git && cd llama.cpp
+git clone --depth=1 https://github.com/ggml-org/llama.cpp.git && cd llama.cpp
 mkdir build && cd build
 cmake .. -DGGML_CUDA=ON -DCMAKE_BUILD_TYPE=Release    # CPU-only: omit GGML_CUDA=ON
 cmake --build . --config Release -j $(nproc) --target llama-cli llama-server
@@ -77,6 +77,18 @@ In llama.cpp, the default `min_p=0.05` can lead to repetitive output: it filters
 | MiniCPM5-2B Think | 1.0 | 0.95 | 0.0 |
 | MiniCPM5-1B Think | 0.9 | 0.95 | 0.0 |
 | MiniCPM5-1B No-think | 0.7 | 0.95 | 0.0 |
+
+## Consumer-GPU performance tips
+
+- **FlashAttention**: add `-fa on` to `llama-cli` / `llama-server` — it speeds up long prompts noticeably (short prompts are dominated by fixed overhead).
+- **KV-cache quantization** (requires `-fa on`): the fp16 KV cache of MiniCPM5-2B costs ~42 KiB per token, so a 32K context needs ~1.3 GiB of VRAM. `-ctk q8_0 -ctv q8_0` cuts it to ~22 KiB per token (close to lossless) and `-ctk q4_0 -ctv q4_0` to ~12 KiB per token (small quality cost).
+- **Continuous batching**: `llama-server ... --parallel N` (`-np N`) raises aggregate throughput for concurrent requests at the cost of higher per-request latency. The `-c` context pool is split across slots (`-c 32768 -np 16` gives 2,048 tokens per slot).
+
+```bash
+# 8 GB GPU: long context + concurrent serving
+llama-server -m MiniCPM5-2B-${QUANT}.gguf --port 8080 -ngl ${NGL} -c 32768 -np 16 \
+    -fa on -ctk q8_0 -ctv q8_0 --jinja
+```
 
 ## Choosing a quant
 
