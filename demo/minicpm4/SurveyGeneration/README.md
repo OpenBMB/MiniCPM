@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://huggingface.co/openbmb/MiniCPM4-Survey">模型</a> •
-  <a href="https://github.com/OpenBMB/MiniCPM/tree/main/report/MiniCPM_4_Technical_Report.pdf">技术报告</a>
+  <a href="https://github.com/OpenBMB/MiniCPM/blob/main/docs/MiniCPM_4_Technical_Report.pdf">技术报告</a>
 </p>
 
 ## News
@@ -16,7 +16,7 @@
 
 ## 概览
 
-MiniCPM4-Survey是由[THUNLP](https://nlp.csai.tsinghua.edu.cn)、中国人民大学和[ModelBest](https://modelbest.cn)联合开发的开源大语言模型智能体。它基于[MiniCPM4](https://github.com/OpenBMB/MiniCPM4) 80亿参数基座模型，接受用户质量作为输入，自主生成可信的长篇综述论文。
+MiniCPM4-Survey是由[THUNLP](https://nlp.csai.tsinghua.edu.cn)、中国人民大学和[ModelBest](https://modelbest.cn)联合开发的开源大语言模型智能体。它基于[MiniCPM4](https://github.com/OpenBMB/MiniCPM) 80亿参数基座模型，接受用户质量作为输入，自主生成可信的长篇综述论文。
 
 主要特性包括：
 - 计划-检索-写作生成框架 — 我们提出了一个多智能体生成框架，包含三个核心阶段：计划（定义综述的整体结构）、检索（生成合适的检索关键词）和写作（利用检索到的信息，生成连贯的段落）。
