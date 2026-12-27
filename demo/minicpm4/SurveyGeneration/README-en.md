@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://huggingface.co/openbmb/MiniCPM4-Survey">Model</a> •
-  <a href="https://github.com/OpenBMB/MiniCPM/tree/main/report/MiniCPM_4_Technical_Report.pdf">Technical Report</a>
+  <a href="https://github.com/OpenBMB/MiniCPM/blob/main/docs/MiniCPM_4_Technical_Report.pdf">Technical Report</a>
 </p>
 
 ## News
@@ -16,7 +16,7 @@
 
 ## Overview
 
-**MiniCPM4-Survey** is an open-source LLM agent model jointly developed by [THUNLP](https://nlp.csai.tsinghua.edu.cn), Renmin University of China and [ModelBest](https://modelbest.cn/en). Built on [MiniCPM4](https://github.com/OpenBMB/MiniCPM4) with 8 billion parameters, it accepts users' quiries as input and autonomously generate trustworthy, long-form survey papers.
+**MiniCPM4-Survey** is an open-source LLM agent model jointly developed by [THUNLP](https://nlp.csai.tsinghua.edu.cn), Renmin University of China and [ModelBest](https://modelbest.cn/en). Built on [MiniCPM4](https://github.com/OpenBMB/MiniCPM) with 8 billion parameters, it accepts users' quiries as input and autonomously generate trustworthy, long-form survey papers.
 
 Key features include:
 
