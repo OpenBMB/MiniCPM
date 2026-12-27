@@ -33,7 +33,7 @@
 
 ### 微调指南
 
-使用您自己的“食材”定制模型。更详细的微调说明，请查看 `finetune` 子目录及其对应的 [`README.md`](.finetune/README.md) 文件。
+使用您自己的“食材”定制模型。更详细的微调说明，请查看 `finetune` 子目录及其对应的 [`README.md`](./finetune/README.md) 文件。
 
 ### 训练
 
